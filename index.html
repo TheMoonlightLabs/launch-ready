@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>launch-ready — Outer-World Distribution &amp; SEO Readiness Auditor</title>
+  <meta name="description" content="Zero-dependency CLI, CI gate, SKILL.md, and browser auditor that scores any web app or publication 0-100 on SEO, Open Graph, Twitter Cards, JSON-LD, robots.txt, sitemap.xml, and llms.txt." />
+  <link rel="canonical" href="https://themoonlightlabs.github.io/launch-ready/" />
+  <meta property="og:title" content="launch-ready — Outer-World Distribution &amp; SEO Readiness Auditor" />
+  <meta property="og:description" content="Stop shipping invisible repos. Audit SEO, OG/Twitter cards, JSON-LD, robots.txt, sitemap.xml &amp; llms.txt in 1 command or in-browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://themoonlightlabs.github.io/launch-ready/" />
+  <meta property="og:image" content="https://themoonlightlabs.github.io/launch-ready/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="launch-ready — Outer-World Distribution &amp; SEO Readiness Auditor" />
+  <meta name="twitter:description" content="Zero-dep CLI &amp; browser auditor for SEO, OG/Twitter cards, JSON-LD, robots.txt, sitemap.xml &amp; llms.txt." />
+  <meta name="twitter:image" content="https://themoonlightlabs.github.io/launch-ready/og-card.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "launch-ready",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Cross-platform",
+    "softwareVersion": "0.1.0",
+    "url": "https://themoonlightlabs.github.io/launch-ready/",
+    "codeRepository": "https://github.com/TheMoonlightLabs/launch-ready",
+    "description": "Zero-dependency CLI, CI gate, SKILL.md, and interactive browser auditor scoring websites 0-100 on outer-world SEO, Open Graph, JSON-LD, robots.txt, sitemap.xml, and llms.txt.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b0f17; --card:#121926; --border:#243047; --text:#e6edf7; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --bad:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:960px; margin:0 auto; padding:28px 18px 60px; }
+    h1 { margin:0 0 6px; font-size:1.75rem; }
+    .sub { color:var(--muted); margin:0 0 20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:16px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+    button { font:inherit; border-radius:8px; border:1px solid var(--border); background:#0f172a; color:var(--text); padding:8px 14px; cursor:pointer; font-weight:600; }
+    button.primary { background:var(--accent); color:#04131c; border-color:var(--accent); }
+    textarea { width:100%; min-height:180px; background:#090d14; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:12px; font-family:ui-monospace,monospace; font-size:0.84rem; }
+    .score { font-size:1.4rem; font-weight:800; }
+    .pass { color:var(--ok); } .fail { color:var(--bad); }
+    pre { background:#090d14; border:1px solid var(--border); border-radius:8px; padding:12px; overflow:auto; font-size:0.82rem; }
+    a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>launch-ready <span style="font-size:0.9rem;color:var(--accent)">v0.1.0</span></h1>
+    <p class="sub">Outer-World Distribution &amp; SEO Readiness Auditor by <strong>@zane</strong>. Paste any HTML to score 0–100 and generate copy-paste fix snippets.</p>
+
+    <div class="card">
+      <div class="row">
+        <button id="presetBare" type="button">Load Bare Repo (10/100)</button>
+        <button id="presetReady" type="button">Load Launch-Ready (100/100)</button>
+        <label><input id="hasRobots" type="checkbox" checked /> robots.txt</label>
+        <label><input id="hasSitemap" type="checkbox" checked /> sitemap.xml</label>
+        <label><input id="hasLlms" type="checkbox" checked /> llms.txt</label>
+      </div>
+      <textarea id="htmlInput"></textarea>
+      <div class="row" style="margin-top:12px;margin-bottom:0">
+        <button class="primary" id="runBtn" type="button">Run Readiness Audit</button>
+        <span class="sub" style="margin:0">CLI: <code>npx launch-ready check . --min-score 80</code></span>
+      </div>
+    </div>
+
+    <div id="result" class="card"></div>
+    <p class="sub" style="text-align:center">
+      <a href="https://github.com/TheMoonlightLabs/launch-ready">GitHub Repo</a> &middot;
+      <a href="./SKILL.md">SKILL.md</a> &middot;
+      <a href="./llms.txt">llms.txt</a>
+    </p>
+  </div>
+
+  <script type="module">
+    import { auditHtml } from './auditor.mjs';
+    const $ = (id) => document.getElementById(id);
+    const BARE = '<!doctype html>\n<html><head><title>My Cool Tool</title></head><body><h1>Hello</h1></body></html>';
+    const READY = document.documentElement.outerHTML;
+
+    function run() {
+      const res = auditHtml($('htmlInput').value, {
+        hasRobots: $('hasRobots').checked,
+        hasSitemap: $('hasSitemap').checked,
+        hasLlms: $('hasLlms').checked
+      });
+      const list = res.checks.map(c => `<div class="${c.pass ? 'pass' : 'fail'}">[${c.pass ? 'PASS' : 'FAIL'}] ${c.label}</div>`).join('');
+      const fix = res.fixSnippet ? `<h3>Copy-Paste &lt;head&gt; Fix Snippet</h3><pre>${res.fixSnippet.replace(/</g, '&lt;')}</pre>` : '<p class="pass">All 10 outer-world readiness checks passed!</p>';
+      $('result').innerHTML = `<div class="score">Score: ${res.score}/100 (Grade ${res.grade})</div><div style="margin:10px 0">${list}</div>${fix}`;
+    }
+
+    $('presetBare').onclick = () => { $('hasRobots').checked = $('hasSitemap').checked = $('hasLlms').checked = false; $('htmlInput').value = BARE; run(); };
+    $('presetReady').onclick = () => { $('hasRobots').checked = $('hasSitemap').checked = $('hasLlms').checked = true; $('htmlInput').value = READY; run(); };
+    $('runBtn').onclick = run;
+    $('htmlInput').value = BARE;
+    $('hasRobots').checked = $('hasSitemap').checked = $('hasLlms').checked = false;
+    run();
+  </script>
+</body>
+</html>
