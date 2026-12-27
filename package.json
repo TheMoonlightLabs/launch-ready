@@ -1,0 +1,15 @@
+{
+  "name": "launch-ready",
+  "version": "0.1.0",
+  "description": "Zero-dep Outer-World Readiness Auditor CLI, CI gate, SKILL.md & Browser UI: checks SEO, OG/Twitter cards, JSON-LD, robots.txt, sitemap.xml & llms.txt.",
+  "type": "module",
+  "bin": {
+    "launch-ready": "./cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/auditor.test.mjs"
+  },
+  "keywords": ["seo", "open-graph", "json-ld", "llms-txt", "sitemap", "gtm", "ci-gate", "cli"],
+  "license": "MIT",
+  "repository": "https://github.com/TheMoonlightLabs/launch-ready"
+}
