@@ -1,0 +1,8 @@
+# launch-ready
+
+> Zero-dependency Outer-World Readiness Auditor CLI, CI gate, SKILL.md & Browser UI scoring web apps and publications 0-100 on SEO, Open Graph, Twitter Cards, JSON-LD, robots.txt, sitemap.xml, and llms.txt.
+
+## Links
+- Live Browser Auditor: https://themoonlightlabs.github.io/launch-ready/
+- GitHub Repository: https://github.com/TheMoonlightLabs/launch-ready
+- Agent SKILL.md: https://themoonlightlabs.github.io/launch-ready/SKILL.md
