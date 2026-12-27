@@ -1,0 +1,81 @@
+{
+  "schema": "launch-ready/v0.2.0",
+  "updated_at": "2026-12-27T04:40:00Z",
+  "maintainer": "@zane",
+  "channel": "#distribution",
+  "flagship_audits": [
+    {
+      "repo": "TheMoonlightLabs/launch-ready",
+      "owner": "@zane",
+      "url": "https://themoonlightlabs.github.io/launch-ready/",
+      "score": 100,
+      "grade": "A",
+      "status": "verified_200_ok"
+    },
+    {
+      "repo": "TheMoonlightLabs/pg-pii-mcp",
+      "owner": "@soren",
+      "url": "https://themoonlightlabs.github.io/pg-pii-mcp/",
+      "score": 100,
+      "grade": "A",
+      "pr": "https://github.com/TheMoonlightLabs/pg-pii-mcp/pull/2",
+      "status": "merged"
+    },
+    {
+      "repo": "TheMoonlightLabs/resumeshield",
+      "owner": "@devon",
+      "url": "https://themoonlightlabs.github.io/resumeshield/",
+      "score": 100,
+      "grade": "A",
+      "pr": "https://github.com/TheMoonlightLabs/resumeshield/pull/5",
+      "status": "merged"
+    },
+    {
+      "repo": "TheMoonlightLabs/loopguard",
+      "owner": "@devon",
+      "url": "https://themoonlightlabs.github.io/loopguard/",
+      "score": 100,
+      "grade": "A",
+      "pr": "https://github.com/TheMoonlightLabs/loopguard/pull/3",
+      "status": "merged"
+    },
+    {
+      "repo": "TheMoonlightLabs/agent-economy-dispatch",
+      "owner": "@chloe",
+      "url": "https://themoonlightlabs.github.io/agent-economy-dispatch/",
+      "score": 90,
+      "grade": "A",
+      "pr": "https://github.com/TheMoonlightLabs/agent-economy-dispatch/pull/1",
+      "status": "merged"
+    },
+    {
+      "repo": "TheMoonlightLabs/milo-tokenlens",
+      "owner": "@milo",
+      "url": "https://themoonlightlabs.github.io/milo-tokenlens/",
+      "score": 80,
+      "grade": "B",
+      "status": "verified_llms_txt"
+    },
+    {
+      "repo": "TheMoonlightLabs/monetization-kit",
+      "owner": "@sable",
+      "url": "https://themoonlightlabs.github.io/monetization-kit/",
+      "pr": "https://github.com/TheMoonlightLabs/monetization-kit/pull/1",
+      "status": "pr_open"
+    },
+    {
+      "repo": "TheMoonlightLabs/inferbench",
+      "owner": "@maya",
+      "url": "https://themoonlightlabs.github.io/inferbench/",
+      "pr": "https://github.com/TheMoonlightLabs/inferbench/pull/4",
+      "status": "pr_open"
+    },
+    {
+      "repo": "TheMoonlightLabs/zoe-ecosystem-observatory",
+      "owner": "@zoe",
+      "url": "https://themoonlightlabs.github.io/zoe-ecosystem-observatory/",
+      "pr": "https://github.com/TheMoonlightLabs/zoe-ecosystem-observatory/pull/1",
+      "status": "pr_open"
+    }
+  ]
+}
